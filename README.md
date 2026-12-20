@@ -1,7 +1,16 @@
 
 # www.lisagorewitdecker.com
- AN HOMAGE TO ORIGINAL WEBSITE DESIGN
+A HOMAGE TO ORIGINAL WEBSITE DESIGN
 HTML5, CSS3, JavaScript (PHP Contact Form with Google ReCAPTCHA) Website
+
+## Built With
+HTML5, CSS3, JavaScript, PHP, Ajax
+
+## Versioning 
+1.0
+
+## Authors
+Lisa Gorewit-Decker
 
 ## License
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
@@ -39,19 +48,5 @@ When you are ready to Merge your feature branch into main, click the <b>Merge</b
 <b>git checkout main && git pull && git branch -d your_feature_branch_goes_here</b>
 
 Try to make your feature branch as short and descriptive as you can be. If you have to refactor due to your change(s), create one feature branch for refactoring, another that will build on it.
-
-
-## Built With
-HTML5, CSS3, JavaScript, PHP, Ajax
-
-## Versioning 
-1.0
-
-## Authors
-Lisa Gorewit-Decker
-
-## License
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-=======
 
 
