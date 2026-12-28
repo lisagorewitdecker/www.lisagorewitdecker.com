@@ -4,6 +4,6 @@
   "description": "Dependency versions for the site's vendored browser libraries",
   "dependencies": {
     "bootstrap": "4.6.2",
-    "jquery": "3.7.1"
+    "jquery": "4.1.0"
   }
 }
