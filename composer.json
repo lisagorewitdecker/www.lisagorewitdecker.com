@@ -1,0 +1,15 @@
+{
+  "name": "lisagorewitdecker/portfolio-site",
+  "type": "project",
+  "require": {
+    "php": ">=5.5.0",
+    "gregwar/captcha": "^1.2",
+    "phpmailer/phpmailer": "^6.12"
+  },
+  "autoload": {
+    "psr-4": {
+      "FormGuide\\Handlx\\": "src/",
+      "FormGuide\\PHPFormValidator\\": "vendor/FormGuide/PHPFormValidator/src/"
+    }
+  }
+}

@@ -1,6 +1,8 @@
 /******************************************************************************************************************************
 Waypoints
 *******************************************************************************************************************************/
+var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 $(document).ready(function() {
   $(".wp1").waypoint(
     function() {
@@ -54,14 +56,14 @@ $(document).ready(function() {
 /******************************************************************************************************************************
 Nav Button
 *******************************************************************************************************************************/
-$(window).load(function() {
+$(window).on("load", function() {
   $(".nav_slide_button").click(function() {
     $(".pull").slideToggle();
   });
 });
 
 $(function() {
-  $("a[href*=#]:not([href=#])").click(function() {
+  $("a[href*='#']:not([href='#'])").click(function() {
     if (
       location.pathname.replace(/^\//, "") ===
         this.pathname.replace(/^\//, "") &&
@@ -86,11 +88,14 @@ $(function() {
 Flexsliders
 *******************************************************************************************************************************/
 
-$(window).load(function() {
+$(window).on("load", function() {
   $("#blogSlider").flexslider({
     animation: "slide",
+    slideshow: !prefersReducedMotion,
+    animationSpeed: prefersReducedMotion ? 0 : 600,
     directionNav: false,
     controlNav: true,
+    pausePlay: true,
     touch: false,
     pauseOnHover: true,
     start: function() {
@@ -100,8 +105,11 @@ $(window).load(function() {
 
   $("#servicesSlider").flexslider({
     animation: "slide",
+    slideshow: !prefersReducedMotion,
+    animationSpeed: prefersReducedMotion ? 0 : 600,
     directionNav: false,
     controlNav: true,
+    pausePlay: true,
     touch: true,
     pauseOnHover: true,
     start: function() {
@@ -111,8 +119,11 @@ $(window).load(function() {
 
   $("#teamSlider").flexslider({
     animation: "slide",
+    slideshow: !prefersReducedMotion,
+    animationSpeed: prefersReducedMotion ? 0 : 600,
     directionNav: false,
     controlNav: true,
+    pausePlay: true,
     touch: true,
     pauseOnHover: true,
     start: function() {
@@ -122,8 +133,11 @@ $(window).load(function() {
 
   $("#clientSlider").flexslider({
     animation: "slide",
+    slideshow: !prefersReducedMotion,
+    animationSpeed: prefersReducedMotion ? 0 : 600,
     directionNav: false,
     controlNav: true,
+    pausePlay: true,
     touch: true,
     pauseOnHover: true,
     start: function() {

@@ -1591,7 +1591,9 @@ div.form-container {
   color: slategray;
 }
 
-#contact {
+#contact,
+#hire,
+#contact-form {
   padding: 0% 0 5% 0 !important;
   background: transparent !important;
   border: 0px solid transparent !important;
