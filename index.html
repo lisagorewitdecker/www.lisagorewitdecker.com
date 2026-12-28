@@ -22,22 +22,15 @@
 	<link href="css/animate.css" rel="stylesheet" />
 	<!-- Custom Favicon -->
 	<link href="css/scrolling-nav.css" rel="stylesheet" />
-	<link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 	<!-- Custom Favicon -->
-	<link href="./favicon.ico" rel="shortcut icon" type="image/x-icon" />
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+	<link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+	<script src="vendor/jquery/jquery.min.js"></script>
 	<script src="js/form.js"></script>
-	<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-	<!--[if lt IE 9]>
-      <script src="assets/html5shiv/html5shiv.js"></script>
-      <script src="assets/respond/respond.min.js"></script>
-    <![endif]-->
 </head>
 
 <body id="top">
 	<a class="skip-link" href="#main-content">Skip to main content</a>
-	<div id="preloader"></div>
+	<div id="preloader" aria-hidden="true"></div>
 	<header id="home">
 		<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="mainNav">
 			<div class="container-fluid">
@@ -73,13 +66,15 @@
 			<div class="container-fluid">
 				<div class="col-md-12 text-center">
 					<h1 class="animated fadeInDown">
-						<span class="green">l</span><span class="yellow">i</span><span class="yellow">s</span><span
+						<span class="sr-only">Lisa Gorewit-Decker</span>
+						<span aria-hidden="true"><span class="green">l</span><span class="yellow">i</span><span class="yellow">s</span><span
 							class="grey">a</span>
 						<span class="grey">g</span><span class="green">o</span><span class="green">r</span><span
 							class="yellow">e</span><span class="yellow">w</span><span class="grey">i</span><span
 							class="grey">t</span><span class="yellow">-</span><span class="green">d</span><span
 							class="green">e</span><span class="yellow">c</span><span class="yellow">k</span><span
 							class="grey">e</span><span class="grey">r</span><br />
+						</span>
 					</h1>
 					<h2 class="animated fadeInUp delay-05s">
 						<span class="rotate">Full-Stack Developer</span>
@@ -89,11 +84,11 @@
 			<a class="scrollto wow fadeInUp delay-5s" href="index.html#about">
 				<p class="about">SEE MORE</p>
 				<p class="scrollto--arrow">
-					<img alt="scroll down arrow" src="img/scroll-down.png" /></p>
+					<img alt="" aria-hidden="true" src="img/scroll-down.png" /></p>
 			</a>
 		</section>
 	</header>
-	<main id="main-content">
+	<main id="main-content" tabindex="-1">
 	<section class="intro text-center section-padding color-bg" id="about">
 		<div class="container-fluid">
 			<div class="row">
@@ -177,7 +172,7 @@
 	<section class="text-center section-padding resume-wrap">
 		<div class="container-fluid">
 			<div class="col-md-12">
-				<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up"></i></a>
+						<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
 				<h2 class="arrow">resume <span>&</span> reviews</h2>
 			</div>
 		</div>
@@ -187,9 +182,9 @@
 			<div class="container-fluid">
 				<div class="row color-bg">
 					<div class="col-md-6 nopadding">
-						<a class="outline-btntwo" href="/img/lisagorewitdecker-resume.pdf" target="_blank"
+						<a class="outline-btntwo" href="/img/lisagorewitdecker-resume.pdf" target="_blank" rel="noopener noreferrer"
 							style="margin-top:50%; margin-bottom:50%;">view
-							lisa's resume</a>
+							lisa's resume <span class="sr-only">(opens in a new tab)</span></a>
 					</div>
 					<div class="col-md-6 nopadding">
 						<h3 class="reviews">testimonials</h3>
@@ -266,13 +261,13 @@
 		<section class="text-center section-padding contact-wrap" id="portfolio">
 			<div class="container-fluid">
 				<div class="col-md-12">
-					<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up"></i></a>
+					<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
 					<h2 class="arrow">portfolio</h2>
 					<h3 class="arrowthree">PROJECTS</h3>
 				</div>
 			</div>
 		</section>
-		<section class="text-center section-padding portfolio-wrap" id="portfolio">
+		<section class="text-center section-padding portfolio-wrap" id="portfolio-projects">
 			<div class="container-fluid">
 				<div class="row row-offset-0">
 					<!-- PORTFOLIO ITEM 1 -->
@@ -362,12 +357,12 @@
 				</div>
 			</div>
 		</section>
-		<section class="text-center section-padding contact-wrap" id="contact">
+		<section class="text-center section-padding contact-wrap" id="hire">
 			<div class="spacer-cta text-center">
 				<div class="container-fluid">
 					<div class="row">
 						<div class="col-md-12">
-							<a class="outline-btn" href="index.html#contact">hire lisa gorewit-decker</a>
+							<a class="outline-btn" href="index.html#contact-form">hire lisa gorewit-decker</a>
 						</div>
 					</div>
 				</div>
@@ -377,7 +372,7 @@
 			<div class="container-fluid">
 				<div class="row">
 					<div class="col-md-12">
-						<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up"></i></a>
+ 					<a class="up-btn2" href="index.html#top" aria-label="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
 						<h2 class="arrow">drop <span>lisa</span> a line</h2>
 					</div>
 				</div>
@@ -415,7 +410,7 @@
 					</div>
 				</div>
 				<div class="col-md-6">
-					<div id="contact">
+					<div id="contact-form">
 						<script src="https://www.google.com/recaptcha/api.js"></script>
 						<div class="form-container">
 							<h3>CONTACT LISA</h3>
@@ -431,11 +426,11 @@
 									Send
 								</button>
 							</form>
-							<div id="success_message" style="display:none">
+							<div id="success_message" role="status" aria-live="polite" tabindex="-1" style="display:none">
 								<h3>Submitted the form successfully!</h3>
 								<p>We will get back to you soon.</p>
 							</div>
-							<div id="error_message" style="width:100%; height:100%; display:none;">
+							<div id="error_message" role="alert" aria-live="assertive" tabindex="-1" style="width:100%; height:100%; display:none;">
 								<h3>Error</h3>
 								Sorry there was an error sending your form.
 							</div>
@@ -459,12 +454,12 @@
 			</div>
 				<ul class="social-buttons">
 					<li>
-						<a class="social-btn" href="https://www.linkedin.com/in/lisa-gorewit-decker/" target="_blank" aria-label="LinkedIn"><i
-								class="fa fa-linkedin"></i></a>
+						<a class="social-btn" href="https://www.linkedin.com/in/lisa-gorewit-decker/" target="_blank" rel="noopener noreferrer"><i
+								class="fa fa-linkedin" aria-hidden="true"></i><span class="sr-only">LinkedIn (opens in a new tab)</span></a>
 					</li>
 					<li>
-						<a class="social-btn" href="https://github.com/lisagorewitdecker" target="_blank" aria-label="GitHub"><i
-								class="fa fa-github"></i></a>
+						<a class="social-btn" href="https://github.com/lisagorewitdecker" target="_blank" rel="noopener noreferrer"><i
+								class="fa fa-github" aria-hidden="true"></i><span class="sr-only">GitHub (opens in a new tab)</span></a>
 					</li>
 				</ul>
 			</div>
@@ -480,7 +475,6 @@
         <script>document.getElementById('copyright').appendChild(document.createTextNode(new Date().getFullYear()))</script>
     </span>
     Lisa Gorewit-Decker</p>
-    `
 				</div>
 			</div>
 		</div>

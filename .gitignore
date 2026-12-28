@@ -35,4 +35,16 @@ handler.php
 
 /js/.htaccess
 
-js/installer.php
+# Duplicator installer/backup artifacts must never be committed or deployed
+installer.php
+installer-backup.php
+installer-log.txt
+dup-installer/
+dup-installer-*
+*_archive.zip
+*_archive.daf
+wp-snapshots/
+backups-dup-lite/
+backups-dup-pro/
+
+/config.local.php

@@ -1,55 +1,63 @@
 $(function() {
   function after_form_submitted(data) {
-    if (data.result == "success") {
+    if (data && data.result === "success") {
       $("form#reused_form").hide();
-      $("#success_message").show();
       $("#error_message").hide();
-    } else {
-      var $errorList = $("#error_message ul");
-      if (!$errorList.length) {
-        $errorList = $("<ul></ul>").appendTo("#error_message");
-      }
-      $errorList.empty();
+      $("#success_message").show().trigger("focus");
+      return;
+    }
 
-      jQuery.each(data.errors, function(key, val) {
-        $("<li></li>")
-          .text(key + ":" + val)
-          .appendTo($errorList);
-      });
-      $("#success_message").hide();
-      $("#error_message").show();
+    var $errorMessage = $("#error_message");
+    var $errorList = $errorMessage.find("ul");
+    var errors = data && data.errors && typeof data.errors === "object" ? data.errors : {};
 
-      //reverse the response on the button
-      $('button[type="button"]', $form).each(function() {
-        $btn = $(this);
-        label = $btn.prop("orig_label");
-        if (label) {
-          $btn.prop("type", "submit");
-          $btn.text(label);
-          $btn.prop("orig_label", "");
-        }
-      });
-    } //else
+    if (!$errorList.length) {
+      $errorList = $("<ul></ul>").appendTo($errorMessage);
+    }
+    $errorList.empty();
+
+    $.each(errors, function(key, value) {
+      $("<li></li>")
+        .text(key + ": " + value)
+        .appendTo($errorList);
+    });
+
+    $("#success_message").hide();
+    $errorMessage.show().trigger("focus");
   }
 
-  $("#reused_form").submit(function(e) {
-    e.preventDefault();
+  $("#reused_form").on("submit", function(event) {
+    event.preventDefault();
 
-    $form = $(this);
-    //show some response on the button
-    $('button[type="submit"]', $form).each(function() {
-      $btn = $(this);
-      $btn.prop("type", "button");
-      $btn.prop("orig_label", $btn.text());
-      $btn.text("Sending ...");
+    var $form = $(this);
+    var $submitButton = $form.find('button[type="submit"]');
+    $submitButton.each(function() {
+      var $button = $(this);
+      $button.data("original-label", $button.text());
+      $button.prop("disabled", true).text("Sending ...");
     });
 
     $.ajax({
       type: "POST",
       url: "handler.php",
       data: $form.serialize(),
+      dataType: "json",
       success: after_form_submitted,
-      dataType: "json"
+      error: function() {
+        $("#success_message").hide();
+        $("#error_message ul").remove();
+        $("#error_message").show().trigger("focus");
+      },
+      complete: function() {
+        $submitButton.each(function() {
+          var $button = $(this);
+          var originalLabel = $button.data("original-label");
+          if (originalLabel) {
+            $button.text(originalLabel).removeData("original-label");
+          }
+          $button.prop("disabled", false);
+        });
+      }
     });
   });
 });
