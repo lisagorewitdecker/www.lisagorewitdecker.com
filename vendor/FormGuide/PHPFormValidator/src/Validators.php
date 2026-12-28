@@ -21,7 +21,7 @@ class Validators
 
     public function required($post, $details=array())
     {
-        if(empty($post[$this->field_name]))
+        if(empty($post[$this->field_name]) || !is_string($post[$this->field_name]))
         {
             $this->addError("{$this->field_name} is Required.");
             return false;
@@ -48,7 +48,7 @@ class Validators
         }
         else
         {
-            trigger_error('Call to undefined method '.__CLASS__.'::'.$function.'()', E_USER_ERROR);
+            throw new \BadMethodCallException('Call to undefined method '.__CLASS__.'::'.$function.'()');
         }
     }
 
@@ -57,6 +57,11 @@ class Validators
         if(empty($post[$this->field_name]))
         {
             return true;
+        }
+        if(!is_string($post[$this->field_name]))
+        {
+            $this->validation_error($validation, $details);
+            return false;
         }
         $fn = 'check_'.$validation;
 
