@@ -5,6 +5,7 @@ class FieldValidatorCollection
 {
     public $fields;
     private $validator;
+    private $validator_map;
 
 
     public function __construct()
@@ -25,7 +26,7 @@ class FieldValidatorCollection
         }
         else
         {
-            trigger_error('Call to undefined method '.__CLASS__.'::'.$name.'()', E_USER_ERROR);             
+            throw new \BadMethodCallException('Call to undefined method '.__CLASS__.'::'.$function.'()');
         }
     }
 
